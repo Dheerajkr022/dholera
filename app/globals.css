@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #F5F2EA;
+  --color-cream-dark: #ECE7DA;
+  --color-charcoal: #202321;
+  --color-charcoal-soft: #3A3F3B;
+  --color-forest: #243D35;
+  --color-forest-deep: #1A2D27;
+  --color-sand: #C7B89B;
+  --color-sand-light: #DFD5C2;
+  --color-sand-dark: #8D7D61;
+  --color-stone-border: #D9D2C5;
+  --color-muted: #5C625E;
+
+  --font-sans: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-dm-serif), "DM Serif Display", Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F5F2EA;
+  color: #202321;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: #F5F2EA;
+  color: #202321;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editorial hairline divider */
+.hairline {
+  border-color: #D9D2C5;
+}
+
+/* Subtle reveal animation respected by prefers-reduced-motion */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-in {
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes iconFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.icon-float {
+  animation: iconFloat 3.6s ease-in-out infinite;
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #243D35;
+  outline-offset: 2px;
+}
+
+/* Lightbox backdrop */
+.lightbox-backdrop {
+  background-color: rgba(20, 23, 21, 0.92);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F2EA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C7B89B;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8D7D61;
+}
