@@ -18,11 +18,11 @@ export function Footer() {
                 className="h-11 w-auto object-contain"
               />
             </Link>
-            <p className="mt-3 max-w-md text-xs leading-relaxed text-cream/70">
-              {SITE_CONFIG.legalName}
-              <br />
-              {SITE_CONFIG.registeredAddress}
-            </p>
+            {SITE_CONFIG.registeredAddress && (
+              <p className="mt-3 max-w-md text-xs leading-relaxed text-cream/70">
+                {SITE_CONFIG.registeredAddress}
+              </p>
+            )}
             {(SITE_CONFIG.verifiedPhoneDisplay || SITE_CONFIG.contactEmail) && (
               <div className="mt-4 space-y-1 text-xs text-sand-light">
                 {SITE_CONFIG.verifiedPhoneDisplay && (

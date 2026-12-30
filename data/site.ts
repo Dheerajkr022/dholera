@@ -69,8 +69,8 @@ export const SITE_CONFIG = {
    * details before publishing.
    */
   brandName: "Saksham Realtors",
-  legalName: "[Advertiser / Developer Legal Name — To Be Confirmed]",
-  registeredAddress: "[Registered Office Address, Gujarat — To Be Confirmed]",
+  legalName: "Saksham Realtors",
+  registeredAddress: "",
   /**
    * Leave empty until verified phone / WhatsApp numbers are supplied.
    * When empty, click-to-call and WhatsApp links are gracefully omitted.

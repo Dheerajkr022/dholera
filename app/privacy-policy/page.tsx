@@ -22,10 +22,11 @@ export default function PrivacyPolicyPage() {
         </h2>
         <p>
           This website is operated by{" "}
-          <strong className="text-charcoal">{SITE_CONFIG.legalName}</strong>,
-          registered at {SITE_CONFIG.registeredAddress}. Replace these
-          placeholder details with the verified legal entity name and contact
-          details prior to running live campaigns.
+          <strong className="text-charcoal">{SITE_CONFIG.legalName}</strong>
+          {SITE_CONFIG.registeredAddress
+            ? `, registered at ${SITE_CONFIG.registeredAddress}`
+            : ""}
+          .
         </p>
       </section>
 
