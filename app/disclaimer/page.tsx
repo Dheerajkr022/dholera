@@ -43,17 +43,9 @@ export default function DisclaimerPage() {
           corridors, airport works, rail proposals, civic buildings, and
           regional plans—are at varying stages of development. Status labels on
           this page reflect general context only and must be rechecked against
-          primary official notifications (such as{" "}
-          <a
-            href="https://dholera.gujarat.gov.in/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-forest underline underline-offset-4"
-          >
-            dholera.gujarat.gov.in
-          </a>
-          , DPIIT, PIB, and Ministry of Railways releases) before making any
-          decision.
+          primary official notifications (such as official Gujarat development
+          authority, DPIIT, PIB, and Ministry of Railways releases) before
+          making any decision.
         </p>
       </section>
 

@@ -3,19 +3,20 @@
 import { useState } from "react";
 import Image from "next/image";
 import {
-  Route,
-  Droplets,
-  Zap,
-  Radio,
-  Factory,
+  Cpu,
+  Database,
   Plane,
-  ExternalLink,
+  Route,
+  TrainFront,
+  Building2,
+  Factory,
+  Waves,
   type LucideIcon,
 } from "lucide-react";
 import type { ProjectStatus } from "@/data/site";
 import { StatusBadge } from "./StatusBadge";
 
-interface TrunkSystem {
+interface InfrastructureProject {
   id: string;
   label: string;
   title: string;
@@ -29,166 +30,201 @@ interface TrunkSystem {
   Icon: LucideIcon;
 }
 
-const TRUNK_SYSTEMS: TrunkSystem[] = [
+const INFRASTRUCTURE_PROJECTS: InfrastructureProject[] = [
   {
-    id: "roads",
-    label: "Roads & Utilities",
-    title: "Internal Road Grid & Underground Utility Ducts",
-    status: "Operational",
+    id: "tata-semiconductor",
+    label: "Tata Fab",
+    title: "Tata Semiconductor Plant",
+    status: "Approved / in development",
     summary:
-      "Dholera’s Activation Area follows an infrastructure-first layout with wide multi-modal roads paired with dedicated subterranean utility corridors so services can be maintained without repeated road excavation.",
+      "Semiconductor fabrication is a landmark industrial development associated with Dholera’s growth story, anchoring broader electronics and allied manufacturing interest in the region.",
     highlights: [
-      "Multi-width arterial and internal road hierarchy with footpaths and cycle-track planning",
-      "Parallel underground utility ducts housing power, telecom, gas and water lines",
-      "Designed to support future heavy industrial freight and urban traffic movement",
+      "Large-scale semiconductor manufacturing ecosystem planned within Dholera’s industrial zone",
+      "Expected to strengthen regional supply-chain, logistics and technical workforce demand over time",
+      "Referenced purely for regional context — no corporate sponsorship or endorsement implied",
     ],
     verifyNote:
-      "Confirm current completed road stretches and parcel frontage access during a site visit.",
+      "Review the latest official project announcements and construction updates to confirm current phase and timelines.",
+    image: "/images/infra-semiconductor.jpg",
+    imageAlt:
+      "Illustrative industrial semiconductor manufacturing campus exterior",
+    imageCaption: "Illustrative semiconductor facility visual — not the specific plant site.",
+    Icon: Cpu,
+  },
+  {
+    id: "adani-data-centre",
+    label: "Adani Data",
+    title: "Adani Data Centre",
+    status: "Announced — status to be verified",
+    summary:
+      "Data-centre capacity and digital infrastructure have been discussed as part of the wider investment outlook around Dholera. Confirm exact developer involvement, land parcel and project status from primary sources.",
+    highlights: [
+      "Digital and cloud-infrastructure interest linked to Dholera’s long-term utility planning",
+      "Planned high-capacity power and fibre connectivity underpin data-centre feasibility",
+      "Referenced as context only — no partnership or endorsement with any corporate group is implied",
+    ],
+    verifyNote:
+      "Verify the exact project name, location, capacity and execution status from official announcements before relying on it.",
+    image: "/images/gallery/dholera-68.jpg",
+    imageAlt:
+      "Digital command and operations infrastructure inside Dholera",
+    imageCaption: "Dholera operations & digital context.",
+    Icon: Database,
+  },
+  {
+    id: "dholera-airport",
+    label: "Airport",
+    title: "Dholera International Airport",
+    status: "Under construction",
+    summary:
+      "A greenfield international airport under development near Navagam, planned to support future passenger and air-cargo connectivity for Dholera and central Gujarat.",
+    highlights: [
+      "Planned greenfield aviation facility designed with phased expansion capacity",
+      "Intended to complement industrial logistics and regional business connectivity",
+      "Check official AAI / DGCA releases before treating the airport as operational",
+    ],
+    verifyNote:
+      "Confirm the latest commissioning date and operational status directly from official aviation authorities.",
+    image: "/images/infra-airport.jpg",
+    imageAlt:
+      "Illustrative greenfield international airport terminal and runway in arid plains",
+    imageCaption: "Illustrative aviation visual — verify official construction status.",
+    Icon: Plane,
+  },
+  {
+    id: "ahmedabad-expressway",
+    label: "Expressway",
+    title: "Ahmedabad–Dholera Expressway",
+    status: "Under construction",
+    summary:
+      "A multi-lane, access-controlled highway corridor designed to strengthen road connectivity between Ahmedabad and Dholera for commuters and freight traffic.",
+    highlights: [
+      "Dedicated regional corridor linking Ahmedabad directly toward Dholera",
+      "Intended to improve access for industry, logistics and site visitors",
+      "Verify section-wise completion rather than relying on unconfirmed travel-time claims",
+    ],
+    verifyNote:
+      "Check the latest National Highways Authority (NHAI) status for current open stretches and remaining works.",
     image: "/images/gallery/dholera-69.jpg",
     imageAlt:
-      "Wide planned internal road junction with transmission towers in Dholera",
-    imageCaption: "Dholera Activation Area road junction — source: dholera.gujarat.gov.in",
+      "Wide planned arterial road corridor and junction in Dholera",
+    imageCaption: "Dholera road corridor context.",
     Icon: Route,
   },
   {
-    id: "water",
-    label: "Water & STP",
-    title: "Potable Water, Sewage Treatment & Stormwater Drainage",
+    id: "semi-high-speed-rail",
+    label: "Rail Link",
+    title: "Semi High-Speed Rail Corridor",
     status: "Approved / in development",
     summary:
-      "Separate trunk networks are planned for potable water supply, domestic wastewater treatment and stormwater flood-control drainage across the initial Activation Area.",
+      "The Ahmedabad (Sarkhej)–Dholera Semi High-Speed Double Line project forms part of the wider rail connectivity plan linking Dholera to Gujarat’s rail network.",
     highlights: [
-      "Water Treatment Plant (WTP) with Master & Elevated Balancing Reservoirs",
-      "Sewage Treatment Plant (STP) designed to recycle treated water for non-potable reuse",
-      "Lined stormwater drainage and river-training / bunding measures for runoff management",
+      "Official railway project documentation issued for the Sarkhej–Dholera corridor",
+      "Planned to complement road and freight access across the region",
+      "Verify exact station alignment and execution schedule from Ministry of Railways releases",
     ],
     verifyNote:
-      "Check latest official DICDL / DSIRDA updates for commissioned capacity and connection availability.",
-    image: "/images/gallery/dholera-74.jpg",
-    imageAlt: "Aerial view of water treatment facility alongside canal road in Dholera",
-    imageCaption: "Dholera water treatment facility — source: dholera.gujarat.gov.in",
-    Icon: Droplets,
-  },
-  {
-    id: "power",
-    label: "Power & Energy",
-    title: "Substation Network & Smart-Grid Distribution",
-    status: "Approved / in development",
-    summary:
-      "High-capacity power transmission and underground distribution are structured to support industrial manufacturing, commercial zones and urban demand within Dholera.",
-    highlights: [
-      "Dedicated high-voltage substations and grid coordination within the Activation Area",
-      "Underground cable routing integrated with road-side utility corridors",
-      "Broader regional planning aligned with large-scale renewable and solar energy zones",
-    ],
-    verifyNote:
-      "Verify feeder availability, sanctioned load timelines and utility provider terms directly.",
-    image: "/images/gallery/dholera-105.jpg",
+      "Do not present proposed rail links as operational services until officially commissioned.",
+    image: "/images/hero-dholera.jpg",
     imageAlt:
-      "High-voltage electrical substation and wide internal roads in Dholera",
-    imageCaption: "Dholera substation infrastructure — source: dholera.gujarat.gov.in",
-    Icon: Zap,
+      "Illustrative aerial view of wide transport corridor crossing Gujarat plains",
+    imageCaption: "Illustrative regional corridor visual — not a dated progress photo.",
+    Icon: TrainFront,
   },
   {
-    id: "ict",
-    label: "ICT & CIOC",
-    title: "Optical Fibre Network & City Command Centre (ABCD)",
+    id: "abcd-building",
+    label: "ABCD Bldg",
+    title: "ABCD Building",
     status: "Operational",
     summary:
-      "Digital infrastructure forms the backbone of the smart-city framework, anchored by the Administrative and Business Centre for Dholera (ABCD) and integrated monitoring systems.",
+      "The Administrative and Business Centre for Dholera (ABCD) serves as a key administrative hub and houses the City Integrated Operations Centre (CIOC) associated with Dholera’s development.",
     highlights: [
-      "Dedicated underground ICT and optical fibre conduits across planned corridors",
-      "City Integrated Operations Centre (CIOC) framework for utility & safety monitoring",
-      "SCADA / IoT-enabled urban service coordination planned inside activation zones",
+      "Primary civic and administrative building within Dholera’s Activation Area",
+      "Houses coordination and smart-city monitoring systems (CIOC)",
+      "Confirm currently active public offices or investor desks before visiting",
     ],
     verifyNote:
-      "Confirm which public offices and digital monitoring services are currently active at ABCD.",
-    image: "/images/gallery/dholera-68.jpg",
+      "Verify office timings and available services directly through the official Dholera portal.",
+    image: "/images/gallery/dholera-103.jpg",
     imageAlt:
-      "City Integrated Operations Centre (CIOC) command room in Dholera",
-    imageCaption: "Dholera CIOC command centre — source: dholera.gujarat.gov.in",
-    Icon: Radio,
+      "Aerial photograph of the Administrative and Business Centre for Dholera (ABCD) building",
+    imageCaption: "ABCD Building, Dholera.",
+    Icon: Building2,
   },
   {
-    id: "cetp",
-    label: "CETP (Industrial)",
-    title: "Common Effluent Treatment Plant",
-    status: "Approved / in development",
+    id: "airbus-facility",
+    label: "Airbus",
+    title: "Airbus Manufacturing Facility",
+    status: "Announced — status to be verified",
     summary:
-      "Dedicated industrial liquid-waste processing is incorporated into Dholera’s industrial zone blueprint to help incoming manufacturing units meet environmental compliance norms.",
+      "Aerospace manufacturing in Gujarat is frequently discussed alongside Dholera’s industrial outlook. Buyers should verify whether any specific Airbus facility is located inside Dholera or elsewhere in Gujarat.",
     highlights: [
-      "Centralised industrial effluent collection separate from domestic sewage",
-      "Scalable modular design aligned with phased industrial occupancy",
-      "Environmental discharge monitoring framework supporting cleaner manufacturing",
+      "Public commentary often groups broader Gujarat aerospace projects with Dholera",
+      "Confirm exact company, facility name, city and parcel location from a primary source",
+      "No Airbus partnership, sponsorship or Dholera-sited plant is claimed here",
     ],
     verifyNote:
-      "Verify current commissioned MLD capacity and industry-specific discharge norms officially.",
-    image: "/images/gallery/dholera-66.jpg",
-    imageAlt: "Aerial view of effluent and water treatment plant in Dholera",
-    imageCaption: "Dholera treatment plant — source: dholera.gujarat.gov.in",
+      "Always distinguish Gujarat-wide aerospace announcements from facilities physically located in Dholera.",
+    image: "/images/gallery/dholera-105.jpg",
+    imageAlt:
+      "Industrial substation and planned roads in Dholera Activation Area",
+    imageCaption: "Dholera industrial area context.",
     Icon: Factory,
   },
   {
-    id: "connectivity",
-    label: "External Links",
-    title: "Expressway, Aviation & Proposed Rail Corridors",
-    status: "Under construction",
+    id: "kalpasar-dam",
+    label: "Kalpasar",
+    title: "Kalpasar Dam / Sea Link",
+    status: "Proposed / planned",
     summary:
-      "Regional access to Dholera combines road, greenfield aviation and rail connectivity projects at different stages of execution.",
+      "The Kalpasar Project is a long-term coastal infrastructure concept across the Gulf of Khambhat, periodically discussed for potential regional connectivity and water-resource relevance.",
     highlights: [
-      "Ahmedabad–Dholera Expressway corridor (verify section-wise opening status)",
-      "Dholera International Airport greenfield project (verify AAI commissioning status)",
-      "Ahmedabad (Sarkhej)–Dholera Semi High-Speed Rail project (verify execution schedule)",
+      "Conceptual long-term coastal dam and road-link proposal in Gujarat",
+      "Subject to statutory, environmental and technical clearances before execution",
+      "Evaluate plot purchases on verified current access rather than long-horizon proposals",
     ],
     verifyNote:
-      "Do not treat planned or under-construction external corridors as operational until officially notified.",
-    image: "/images/infra-airport.jpg",
+      "Treat Kalpasar strictly as a proposed long-term concept until official construction notifications are issued.",
+    image: "/images/gallery/dholera-73.jpg",
     imageAlt:
-      "Illustrative greenfield airport terminal and apron in arid plains",
-    imageCaption: "Illustrative aviation corridor visual — verify official status.",
-    Icon: Plane,
+      "Aerial view of solar energy arrays and open coastal plains in Dholera region",
+    imageCaption: "Dholera regional landscape.",
+    Icon: Waves,
   },
 ];
 
 export function ActivationInfrastructure() {
-  const [activeId, setActiveId] = useState<string>(TRUNK_SYSTEMS[0].id);
+  const [activeId, setActiveId] = useState<string>(
+    INFRASTRUCTURE_PROJECTS[0].id
+  );
   const current =
-    TRUNK_SYSTEMS.find((item) => item.id === activeId) ?? TRUNK_SYSTEMS[0];
+    INFRASTRUCTURE_PROJECTS.find((item) => item.id === activeId) ??
+    INFRASTRUCTURE_PROJECTS[0];
   const ActiveIcon = current.Icon;
 
   return (
     <div className="bg-cream-dark/65 pb-20 lg:pb-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="border-t-2 border-forest bg-white">
+        <div className="border-t-2 border-forest bg-white shadow-sm">
           {/* Header strip */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-border px-5 py-4 sm:px-8">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-forest">
-                Activation Area Framework
+                Key Projects &amp; Proposals
               </p>
               <h3 className="mt-0.5 font-serif text-xl text-charcoal sm:text-2xl">
-                Core Smart-City Trunk Infrastructure
+                Major Infrastructure Shaping Dholera
               </h3>
             </div>
-
-            <a
-              href="https://dholera.gujarat.gov.in/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest underline decoration-forest/35 underline-offset-4 hover:text-charcoal"
-            >
-              <span>Official portal: dholera.gujarat.gov.in</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
           </div>
 
-          {/* 6-pillar interactive tabs */}
+          {/* 8-project interactive tabs */}
           <div
             role="tablist"
-            aria-label="Dholera Activation Area infrastructure categories"
-            className="grid grid-cols-2 border-b border-stone-border sm:grid-cols-3 lg:grid-cols-6"
+            aria-label="Key Dholera infrastructure projects"
+            className="grid grid-cols-2 border-b border-stone-border sm:grid-cols-4 lg:grid-cols-8"
           >
-            {TRUNK_SYSTEMS.map(({ id, label, Icon }) => {
+            {INFRASTRUCTURE_PROJECTS.map(({ id, label, Icon }) => {
               const isActive = id === activeId;
               return (
                 <button
@@ -197,14 +233,14 @@ export function ActivationInfrastructure() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveId(id)}
-                  className={`flex flex-col items-center justify-center gap-2 border-b-2 px-3 py-4 text-center transition-colors ${
+                  className={`flex flex-col items-center justify-center gap-1.5 border-b-2 px-2 py-3.5 text-center transition-colors ${
                     isActive
-                      ? "border-forest bg-cream/70 text-forest"
+                      ? "border-forest bg-cream/80 text-forest"
                       : "border-transparent text-muted hover:bg-cream/40 hover:text-charcoal"
                   }`}
                 >
-                  <Icon className="h-5 w-5 stroke-[1.6]" aria-hidden="true" />
-                  <span className="text-xs font-semibold tracking-wide">
+                  <Icon className="h-4 w-4 stroke-[1.7]" aria-hidden="true" />
+                  <span className="text-[11px] font-semibold leading-tight tracking-wide">
                     {label}
                   </span>
                 </button>
@@ -212,7 +248,7 @@ export function ActivationInfrastructure() {
             })}
           </div>
 
-          {/* Active pillar content */}
+          {/* Active project panel */}
           <div className="grid lg:grid-cols-12" role="tabpanel">
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:p-10">
               <div>
@@ -244,12 +280,14 @@ export function ActivationInfrastructure() {
                 </ul>
               </div>
 
-              <p className="mt-6 border-l-2 border-sand pl-3.5 text-xs leading-relaxed text-muted">
-                {current.verifyNote}
-              </p>
+              <div className="mt-6 border-t border-stone-border/60 pt-4">
+                <p className="border-l-2 border-sand pl-3.5 text-xs leading-relaxed text-muted">
+                  {current.verifyNote}
+                </p>
+              </div>
             </div>
 
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-cream-dark lg:col-span-6 lg:aspect-auto lg:min-h-[380px]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-cream-dark lg:col-span-6 lg:aspect-auto lg:min-h-[400px]">
               <Image
                 src={current.image}
                 alt={current.imageAlt}

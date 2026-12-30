@@ -45,7 +45,7 @@ const DEVELOPMENTS: DevelopmentCard[] = [
     image: "/images/gallery/dholera-69.jpg",
     imageAlt:
       "Wide planned arterial road corridor and junction in Dholera",
-    imageTag: "dholera.gujarat.gov.in",
+    imageTag: "Dholera regional photo",
     Icon: Route,
     points: [
       "Access-controlled multi-lane corridor linking Ahmedabad and Dholera",
@@ -89,7 +89,7 @@ const DEVELOPMENTS: DevelopmentCard[] = [
     status: "In development",
     image: "/images/gallery/dholera-73.jpg",
     imageAlt: "Aerial view of utility-scale solar arrays in Dholera region",
-    imageTag: "dholera.gujarat.gov.in",
+    imageTag: "Dholera regional photo",
     Icon: Sun,
     points: [
       "Large contiguous land parcels planned for utility-scale solar parks",
@@ -104,7 +104,7 @@ const DEVELOPMENTS: DevelopmentCard[] = [
     image: "/images/gallery/dholera-105.jpg",
     imageAlt:
       "High-voltage electrical substation and smart roads in Dholera Activation Area",
-    imageTag: "dholera.gujarat.gov.in",
+    imageTag: "Dholera regional photo",
     Icon: Building2,
     points: [
       "Zoned framework for electronics, manufacturing and allied industries",
